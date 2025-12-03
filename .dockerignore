@@ -1,0 +1,55 @@
+# Dependencies
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files (DO NOT include .env in Docker image)
+.env
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!README.md
+DEPLOYMENT.md
+SETUP_INSTRUCTIONS.md
+
+# Docker files
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-manager.sh
+start.sh
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test files
+*.test.js
+*.spec.js
+test/
+tests/
+coverage/
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# Logs
+logs
+*.log
+
+# Temporary files
+tmp/
+temp/

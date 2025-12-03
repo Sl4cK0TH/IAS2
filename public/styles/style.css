@@ -1,0 +1,223 @@
+:root {
+            --bg-color: #212529;
+            --screen-bg: #111;
+            --text-color: #fff;
+            --primary: #3b5dc9; /* Retro Blue */
+            --primary-light: #5c94fc;
+            --accent: #d32f2f; /* Retro Red */
+            --success: #4caf50;
+            --gold: #ffc107;
+            --border-color: #fff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            image-rendering: pixelated;
+        }
+
+        /* CRT Scanline Effect */
+        body::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Starry Background Animation */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000 url('https://www.transparenttextures.com/patterns/stardust.png');
+            z-index: -1;
+            animation: moveStars 100s linear infinite;
+        }
+        @keyframes moveStars { from {background-position:0 0;} to {background-position:-1000px 1000px;} }
+
+        /* Retro "Window" Container */
+        .container {
+            width: 95%;
+            max-width: 700px;
+            background: var(--screen-bg);
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+            
+            /* Pixel Border Hack */
+            box-shadow: 
+                -4px 0 0 0 white,
+                4px 0 0 0 white,
+                0 -4px 0 0 white,
+                0 4px 0 0 white,
+                -8px 0 0 0 black, /* Outer shadow for depth */
+                8px 0 0 0 black,
+                0 -8px 0 0 black,
+                0 8px 0 0 black;
+            margin: 10px;
+        }
+
+        h1 { 
+            text-align: center; 
+            color: var(--primary-light); 
+            margin-bottom: 2rem; 
+            font-size: 1.2rem;
+            line-height: 1.5;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        h2 { text-align: center; font-size: 1rem; margin-bottom: 1rem; }
+        
+        /* Inputs */
+        .input-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 1rem; font-size: 0.7rem; color: #aaa; }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            border: 2px solid white;
+            color: #0f0; /* Terminal Green text */
+            font-family: inherit;
+            font-size: 0.8rem;
+            outline: none;
+            box-shadow: inset 2px 2px 0px #333;
+        }
+        input:focus { background: #111; }
+
+        /* Retro Buttons */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            position: relative;
+            box-shadow: inset -4px -4px 0px 0px rgba(0,0,0,0.5), inset 4px 4px 0px 0px rgba(255,255,255,0.5);
+        }
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: inset 4px 4px 0px 0px rgba(0,0,0,0.5);
+        }
+        .btn:hover { background: var(--primary-light); }
+        
+        .btn-danger { background: var(--accent); }
+        .btn-danger:hover { background: #ff5252; }
+
+        /* Game HUD */
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            font-size: 0.7rem;
+            border-bottom: 2px dashed #444;
+            padding-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .score-box {
+            background: #000;
+            padding: 5px 10px;
+            border: 2px solid #444;
+        }
+
+        .question-box {
+            min-height: 120px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            background: #000;
+            padding: 15px;
+            border: 2px solid white;
+            color: #fff;
+        }
+
+        /* Choices */
+        .choices-grid { display: grid; gap: 15px; }
+        
+        .choice-btn {
+            background: #222;
+            border: 2px solid #555;
+            color: #ccc;
+            padding: 15px;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.7rem;
+            line-height: 1.4;
+            transition: none; /* No smooth transition for retro feel */
+            box-shadow: inset -2px -2px 0 0 #000;
+        }
+        .choice-btn:hover { 
+            background: #333; 
+            border-color: #fff;
+            color: #fff;
+        }
+
+        /* Feedback States */
+        .correct-anim { 
+            background: var(--success) !important; 
+            color: #000 !important; 
+            border-color: #000 !important;
+            box-shadow: none !important;
+        }
+        .wrong-anim { 
+            background: var(--accent) !important; 
+            color: #fff !important; 
+            border-color: #000 !important;
+            animation: shake 0.4s steps(4);
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-8px, 0); }
+            50% { transform: translate(8px, 0); }
+            75% { transform: translate(-8px, 0); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Leaderboard */
+        .leaderboard-list {
+            list-style: none;
+            margin-top: 1rem;
+            border: 2px solid white;
+            background: #000;
+        }
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 2px solid #222;
+            font-size: 0.7rem;
+        }
+        .leaderboard-item:last-child { border-bottom: none; }
+        .leaderboard-item:nth-child(1) { color: var(--gold); text-shadow: 1px 1px 0 #000; }
+
+        .screen { display: none; }
+        .active { display: block; }
+        .hidden { display: none !important; }
+        
+        /* Utility for small screens */
+        @media (max-width: 600px) {
+            h1 { font-size: 0.9rem; }
+            .container { padding: 1rem; width: 98%; }
+            .btn, input { font-size: 0.7rem; }
+        }

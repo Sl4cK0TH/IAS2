@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAS 2 - 8-BIT SURVIVAL</title>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    
+    <div class="stars"></div>
+
+    <!-- Top Navigation Buttons (only visible during game) -->
+    <div id="game-top-nav" style="display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; display: flex; gap: 10px;">
+        <button class="btn" onclick="app.showLeaderboard()" style="font-size: 0.6rem; padding: 8px 15px;">Leaderboard</button>
+        <button class="btn btn-danger" onclick="app.handleLogout()" style="font-size: 0.6rem; padding: 8px 15px;">Logout</button>
+    </div>
+
+    <div class="container">
+        <!-- WELCOME SCREEN -->
+        <div id="screen-welcome" class="screen active">
+            <h1>IAS-2<br><span style="color:var(--accent); font-size: 0.7em;">SURVIVAL MODE</span></h1>
+            <div style="text-align:center; margin-bottom:2rem; font-size:0.6rem; color:#666;">
+                A SURVIVAL QUIZ FOR IAS 2
+            </div>
+            <button class="btn" onclick="app.showScreen('screen-login')">Login</button>
+            <button class="btn" onclick="app.showScreen('screen-register')" style="margin-top: 15px;">Register</button>
+            <button class="btn" onclick="app.showLeaderboard()" style="margin-top: 15px; background: var(--gold);">View Leaderboard</button>
+        </div>
+
+        <!-- REGISTRATION SCREEN -->
+        <div id="screen-register" class="screen">
+            <h1>CREATE ACCOUNT</h1>
+            <div class="input-group">
+                <label>USERNAME</label>
+                <input type="text" id="register-username" placeholder="player1" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>PASSWORD</label>
+                <input type="password" id="register-password" placeholder="******">
+            </div>
+            <div class="input-group">
+                <label>CONFIRM PASSWORD</label>
+                <input type="password" id="register-confirm-password" placeholder="******">
+            </div>
+            <button class="btn" onclick="app.handleRegister()">Register</button>
+            <button class="btn btn-danger" onclick="app.showScreen('screen-welcome')" style="margin-top: 15px;">Back</button>
+        </div>
+
+        <!-- LOGIN SCREEN -->
+        <div id="screen-login" class="screen">
+            <h1>PLAYER LOGIN</h1>
+            <div class="input-group">
+                <label>USERNAME</label>
+                <input type="text" id="login-username" placeholder="player1" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>PASSWORD</label>
+                <input type="password" id="login-password" placeholder="******">
+            </div>
+            <button class="btn" onclick="app.handleLogin()">PRESS START</button>
+            <button class="btn btn-danger" onclick="app.showScreen('screen-welcome')" style="margin-top: 15px;">Back</button>
+        </div>
+
+        <!-- DASHBOARD SCREEN -->
+        <div id="screen-dashboard" class="screen">
+            <h1>DASHBOARD</h1>
+            <div style="text-align:center; margin-bottom:2rem;">
+                <p style="font-size: 0.8rem; margin-bottom: 10px;">WELCOME BACK</p>
+                <h2 style="font-size: 1.5rem; color: var(--primary-light);" id="dashboard-username">PLAYER</h2>
+            </div>
+            
+            <div style="margin-bottom: 2rem; text-align: center;">
+                <label>YOUR HIGH SCORE</label>
+                <h2 style="font-size: 2rem; color: var(--gold); text-shadow: 3px 3px 0 #333; margin-top: 10px;" id="dashboard-highscore">0</h2>
+            </div>
+
+            <button class="btn" onclick="app.requestStartQuiz()">START QUIZ</button>
+            <button class="btn" onclick="app.showLeaderboard()" style="margin-top: 15px; background: var(--gold);">View Leaderboard</button>
+            <button class="btn btn-danger" onclick="app.handleLogout()" style="margin-top: 15px;">Logout</button>
+        </div>
+
+        <!-- LEADERBOARD SCREEN -->
+        <div id="screen-leaderboard" class="screen">
+            <h1>LEADERBOARD</h1>
+            <div style="margin-bottom: 2rem;">
+                <label style="text-align: center;">TOP PLAYERS</label>
+                <ul class="leaderboard-list" id="leaderboard-main-ul">
+                    <li>LOADING...</li>
+                </ul>
+            </div>
+            <button class="btn" onclick="app.goBackFromLeaderboard()">Back</button>
+        </div>
+
+        <!-- CODE SCREEN -->
+        <div id="screen-code" class="screen">
+            <h1>SECURITY CHECK</h1>
+            <div class="input-group">
+                <label style="text-align: center;">ENTER SECRET CODE</label>
+                <input type="text" id="quiz-code" placeholder="CODE" style="text-align: center;">
+            </div>
+            <button class="btn" onclick="app.verifyCode()">UNLOCK</button>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="screen-game" class="screen">
+            <div class="hud">
+                <span>P1: <span id="game-username" style="color: var(--primary-light);">...</span></span>
+                <span id="hearts-display" style="color: var(--accent); letter-spacing: 2px;">❤️❤️❤️</span>
+                <span class="score-box">SCORE: <span id="current-score">0</span></span>
+            </div>
+            <div class="question-box" id="question-text">
+                LOADING...
+            </div>
+            <div class="choices-grid" id="choices-container">
+                <!-- Buttons injected here -->
+            </div>
+        </div>
+
+        <!-- GAME OVER SCREEN -->
+        <div id="screen-over" class="screen">
+            <h1 style="color: var(--accent); font-size: 2rem;">GAME OVER</h1>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p style="font-size: 0.8rem; margin-bottom: 10px;">FINAL SCORE</p>
+                <h2 style="font-size: 2rem; color: #fff; text-shadow: 4px 4px 0 #333;" id="final-score">0</h2>
+                <p id="high-score-msg" style="color: var(--gold); font-size: 0.6rem; margin-top: 10px; animation: blink 1s infinite;"></p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <label style="text-align: center;">HIGH SCORES</label>
+                <ul class="leaderboard-list" id="leaderboard-ul">
+                    <!-- Leaderboard items -->
+                </ul>
+            </div>
+
+            <button class="btn" onclick="app.restartGame()">CONTINUE?</button>
+            <button class="btn btn-danger" onclick="location.reload()" style="margin-top: 15px;">QUIT</button>
+        </div>
+    </div>
+
+<script src="scripts/script.js"></script>
+</body>
+</html>
